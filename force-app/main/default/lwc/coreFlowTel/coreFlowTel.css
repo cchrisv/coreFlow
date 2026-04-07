@@ -1,0 +1,72 @@
+:host {
+    display: block;
+}
+
+/* Wrapper fills the question-field control slot */
+.core-flow-tel-wrap {
+    width: 100%;
+}
+
+/* intl-tel-input root created around the input */
+.core-flow-tel-wrap .iti {
+    display: block;
+    width: 100%;
+}
+
+/* Match lightning-input / SLDS text input */
+.core-flow-tel-input.slds-input,
+.core-flow-tel-wrap .iti input.core-flow-tel-input,
+.core-flow-tel-wrap .iti input[type='tel'] {
+    width: 100%;
+    min-height: 2.375rem;
+    padding: 0 1rem 0 1rem;
+    border: 1px solid var(--slds-g-color-border-base-4, #c9c9c9);
+    border-radius: var(--slds-c-input-radius-border, 0.25rem);
+    font-size: 0.8125rem;
+    line-height: 1.875rem;
+    background-color: var(--slds-g-color-neutral-base-100, #fff);
+    color: var(--slds-g-color-neutral-base-10, #181818);
+    transition:
+        border-color 0.1s linear,
+        box-shadow 0.1s linear;
+}
+
+.core-flow-tel-wrap .iti--allow-dropdown input.core-flow-tel-input,
+.core-flow-tel-wrap .iti--allow-dropdown input[type='tel'],
+.core-flow-tel-wrap .iti--separate-dial-code input.core-flow-tel-input,
+.core-flow-tel-wrap .iti--separate-dial-code input[type='tel'] {
+    padding-left: calc(3.25rem + var(--slds-g-spacing-x-small, 0.5rem));
+}
+
+.core-flow-tel-input.slds-input:focus,
+.core-flow-tel-wrap .iti input:focus {
+    outline: 0;
+    border-color: var(--slds-g-color-brand-base-50, #0176d3);
+    box-shadow: 0 0 0 3px rgba(1, 118, 211, 0.12);
+}
+
+.core-flow-tel-input.slds-input:disabled,
+.core-flow-tel-wrap .iti input:disabled {
+    background-color: var(--slds-g-color-neutral-base-95, #e5e5e5);
+    color: var(--slds-g-color-neutral-base-50, #747474);
+    cursor: not-allowed;
+}
+
+/* Dropdown above Flow chrome / sibling fields */
+.core-flow-tel-wrap .iti__country-list {
+    z-index: 9000;
+}
+
+.core-flow-tel-wrap .iti--container {
+    z-index: 9001;
+}
+
+/* Brand-aligned dial code (replace eApp red) */
+.core-flow-tel-wrap .iti__dial-code {
+    color: var(--slds-g-color-brand-base-50, #0176d3);
+}
+
+.core-flow-tel-wrap .iti__country-list,
+.core-flow-tel-wrap .iti--container {
+    color: var(--slds-g-color-neutral-base-10, #181818);
+}

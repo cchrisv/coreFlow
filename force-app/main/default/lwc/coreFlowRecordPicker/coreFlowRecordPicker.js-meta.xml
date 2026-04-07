@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<LightningComponentBundle xmlns="http://soap.sforce.com/2006/04/metadata">
+    <apiVersion>66.0</apiVersion>
+    <isExposed>true</isExposed>
+    <masterLabel>Core | Record Picker</masterLabel>
+    <description>Standard record search using lightning-record-picker; outputs a record Id.</description>
+    <targets>
+        <target>lightning__FlowScreen</target>
+    </targets>
+    <targetConfigs>
+        <targetConfig targets="lightning__FlowScreen" configurationEditor="c-core-flow-property-editor">
+            <!-- ─── Value ─────────────────────────────────────── -->
+            <property name="value" type="String" label="Selected Record Id" description="The Id of the selected record. Flow can set an initial value and reads back user changes." />
+
+            <!-- ─── Label & Display ───────────────────────────── -->
+            <property name="label" type="String" label="Label" role="inputOnly" description="Visible label text displayed above the picker." default="Search" />
+            <property name="questionNumber" type="String" label="Question Number" role="inputOnly" description="Badge number or letter shown in the question indicator." default="+" />
+            <property name="placeholder" type="String" label="Placeholder" role="inputOnly" description="Hint text shown inside the empty search box." />
+
+            <!-- ─── Behavior ──────────────────────────────────── -->
+            <property name="required" type="Boolean" label="Required" role="inputOnly" description="When true, a selection must be made before the flow can advance." default="false" />
+            <property name="disabled" type="Boolean" label="Disabled" role="inputOnly" description="When true, the picker is visible but cannot be changed." default="false" />
+
+            <!-- ─── Data Source ────────────────────────────────── -->
+            <property name="objectApiName" type="String" label="Object API Name" role="inputOnly" description="API name of the SObject to search (e.g. Account, Contact, Case)." />
+            <property name="primaryField" type="String" label="Primary Display Field" role="inputOnly" description="API name of the field shown as primary text in results." />
+            <property name="additionalDisplayField" type="String" label="Additional Display Field" role="inputOnly" description="API name of an extra field shown in each result row." />
+
+            <!-- ─── Search ────────────────────────────────────── -->
+            <property name="searchField" type="String" label="Search Field" role="inputOnly" description="API name of the primary field used for search matching." />
+            <property name="additionalSearchField" type="String" label="Additional Search Field" role="inputOnly" description="API name of an additional field used for search matching." />
+            <property name="filterJson" type="String" label="Filter (JSON)" role="inputOnly" description="JSON object defining server-side filters applied to the record picker query." />
+
+            <!-- ─── Validation Messages ───────────────────────── -->
+            <property name="messageWhenValueMissing" type="String" label="Required Error" role="inputOnly" description="Error message shown when a required selection is missing." default="A selection is required." />
+        </targetConfig>
+    </targetConfigs>
+</LightningComponentBundle>

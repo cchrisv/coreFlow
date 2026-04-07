@@ -1,0 +1,30 @@
+.qc-body {
+    width: 100%;
+}
+
+.qc-responsive .qc-tile {
+    max-width: 100%;
+}
+
+.qc-tile {
+    margin-top: var(--slds-g-spacing_2, 0.5rem);
+    transition: box-shadow 180ms cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.qc-tile:hover {
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+}
+
+.slds-visual-picker_vertical {
+    margin-left: 0;
+}
+
+.qc-card-img {
+    max-height: 3rem;
+    max-width: 3rem;
+    object-fit: contain;
+}
+
+.qc-visual-label {
+    cursor: pointer;
+}

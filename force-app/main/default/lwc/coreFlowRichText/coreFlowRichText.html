@@ -1,0 +1,22 @@
+<template>
+    <c-core-molecule-question-field
+        question-number={questionNumber}
+        field-label={label}
+        error-message={validationMessage}
+        required={required}
+        answered={isAnswered}
+        size="12"
+        medium-device-size="10"
+        large-device-size="10"
+    >
+        <lightning-input-rich-text
+            label={label}
+            value={value}
+            placeholder={placeholder}
+            variant={variant}
+            disabled-categories={disabledCategories}
+            onchange={handleChange}
+        >
+        </lightning-input-rich-text>
+    </c-core-molecule-question-field>
+</template>

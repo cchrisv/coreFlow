@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<LightningComponentBundle xmlns="http://soap.sforce.com/2006/04/metadata">
+    <apiVersion>66.0</apiVersion>
+    <isExposed>true</isExposed>
+    <masterLabel>Core | Checkbox Button</masterLabel>
+    <description>Single optional checkbox button; outputs a Boolean to Flow.</description>
+    <targets>
+        <target>lightning__FlowScreen</target>
+    </targets>
+    <targetConfigs>
+        <targetConfig targets="lightning__FlowScreen" configurationEditor="c-core-flow-property-editor">
+            <!-- ─── Value ─────────────────────────────────────── -->
+            <property name="checked" type="Boolean" label="Checked" description="The current checked state. Flow can set an initial value and reads back user changes." default="false" />
+
+            <!-- ─── Label & Display ───────────────────────────── -->
+            <property name="fieldLabel" type="String" label="Label" role="inputOnly" description="Visible label text displayed above the checkbox." />
+            <property name="questionNumber" type="String" label="Question Number" role="inputOnly" description="Badge number or letter shown in the question indicator." default="1" />
+            <property name="description" type="String" label="Description" role="inputOnly" description="Descriptive text displayed next to the checkbox button." />
+        </targetConfig>
+    </targetConfigs>
+</LightningComponentBundle>

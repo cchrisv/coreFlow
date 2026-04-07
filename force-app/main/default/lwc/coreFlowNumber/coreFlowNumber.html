@@ -1,0 +1,26 @@
+<template>
+    <c-core-internal-input-base
+            type="number"
+            value={value}
+            label={label}
+            question-number={questionNumber}
+            required={required}
+            disabled={disabled}
+            readonly={readonly}
+            placeholder={placeholder}
+            field-level-help={fieldLevelHelp}
+            min={min}
+            max={max}
+            step={step}
+            formatter={formatter}
+            error-message={externalErrorOnly}
+            message-when-value-missing={messageWhenValueMissing}
+            message-when-range-overflow={messageWhenRangeOverflow}
+            message-when-range-underflow={messageWhenRangeUnderflow}
+            message-when-step-mismatch={messageWhenStepMismatch}
+            message-when-bad-input={messageWhenBadInput}
+            answered={isAnswered}
+            onvaluechange={handleValueChange}
+        >
+    </c-core-internal-input-base>
+</template>

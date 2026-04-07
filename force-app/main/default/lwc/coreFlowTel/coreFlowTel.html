@@ -1,0 +1,26 @@
+<template>
+    <c-core-molecule-question-field
+        question-number={questionNumber}
+        field-label={label}
+        error-message={validationMessage}
+        required={required}
+        answered={isAnswered}
+        field-level-help={fieldLevelHelp}
+        size="12"
+        medium-device-size="10"
+        large-device-size="10"
+    >
+        <div class="core-flow-tel-wrap">
+            <input
+                lwc:ref="phoneInput"
+                type="tel"
+                class="core-flow-tel-input slds-input"
+                autocomplete={autocompleteAttr}
+                placeholder={placeholder}
+                aria-label={label}
+                aria-required={requiredAria}
+                aria-invalid={ariaInvalid}
+            />
+        </div>
+    </c-core-molecule-question-field>
+</template>

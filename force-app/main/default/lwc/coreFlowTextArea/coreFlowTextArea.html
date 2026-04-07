@@ -1,0 +1,25 @@
+<template>
+    <c-core-molecule-question-field
+        question-number={questionNumber}
+        field-label={label}
+        error-message={externalErrorOnly}
+        required={required}
+        answered={isAnswered}
+        size="12"
+        medium-device-size="10"
+        large-device-size="10"
+    >
+        <lightning-textarea
+            label={label}
+            value={value}
+            placeholder={placeholder}
+            required={required}
+            max-length={maxLength}
+            min-length={minLength}
+            message-when-value-missing={messageWhenValueMissing}
+            variant="label-hidden"
+            onchange={handleChange}
+        >
+        </lightning-textarea>
+    </c-core-molecule-question-field>
+</template>

@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<LightningComponentBundle xmlns="http://soap.sforce.com/2006/04/metadata">
+    <apiVersion>66.0</apiVersion>
+    <isExposed>true</isExposed>
+    <masterLabel>Core | Slider</masterLabel>
+    <description>Numeric slider; outputs a Number to Flow.</description>
+    <targets>
+        <target>lightning__FlowScreen</target>
+    </targets>
+    <targetConfigs>
+        <targetConfig targets="lightning__FlowScreen" configurationEditor="c-core-flow-property-editor">
+            <!-- ─── Value ─────────────────────────────────────── -->
+            <property name="value" type="Integer" label="Value" description="The current slider position. Flow can set an initial value and reads back user changes." default="50" />
+
+            <!-- ─── Label & Display ───────────────────────────── -->
+            <property name="label" type="String" label="Label" role="inputOnly" description="Visible label text displayed above the slider." />
+            <property name="questionNumber" type="String" label="Question Number" role="inputOnly" description="Badge number or letter shown in the question indicator." default="1" />
+
+            <!-- ─── Behavior ──────────────────────────────────── -->
+            <property name="disabled" type="Boolean" label="Disabled" role="inputOnly" description="When true, the slider is visible but cannot be changed." default="false" />
+
+            <!-- ─── Constraints ───────────────────────────────── -->
+            <property name="min" type="Integer" label="Min" role="inputOnly" description="Minimum selectable value on the slider." default="1" />
+            <property name="max" type="Integer" label="Max" role="inputOnly" description="Maximum selectable value on the slider." default="99" />
+            <property name="step" type="Integer" label="Step" role="inputOnly" description="Increment step size for the slider." default="1" />
+        </targetConfig>
+    </targetConfigs>
+</LightningComponentBundle>

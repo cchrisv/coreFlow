@@ -1,0 +1,25 @@
+<template>
+    <c-core-molecule-question-field
+        question-number={questionNumber}
+        field-label={label}
+        error-message={externalErrorOnly}
+        required={required}
+        answered={isAnswered}
+    >
+        <lightning-record-picker
+            object-api-name={objectApiName}
+            label={label}
+            placeholder={placeholder}
+            required={required}
+            disabled={disabled}
+            variant="label-hidden"
+            value={value}
+            display-info={displayInfo}
+            matching-info={matchingInfo}
+            filter={filter}
+            onchange={handleChange}
+            onerror={handleError}
+        >
+        </lightning-record-picker>
+    </c-core-molecule-question-field>
+</template>

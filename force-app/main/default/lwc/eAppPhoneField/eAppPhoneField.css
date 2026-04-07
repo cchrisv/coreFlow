@@ -1,0 +1,17 @@
+.iti-mobile .iti__country-list{
+    height: 700% !important;
+  }
+  .iti-mobile .iti--container{
+    height: 700% !important;
+  }
+  .iti__country-list{
+    color: red !important;
+  }
+
+  .iti--container{
+    color: red !important;
+  }
+
+  .iti__dial-code {
+    color: red !important
+  }

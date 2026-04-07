@@ -1,0 +1,59 @@
+<template>
+    <c-core-utility-flow-choice-engine
+        input-mode={inputMode}
+        choice-values={choiceValues}
+        choice-labels={choiceLabels}
+        object-name={objectName}
+        field-name={fieldName}
+        record-type-id={recordTypeId}
+        is-dependent-picklist={isDependentPicklist}
+        controlling-value-picklist={controllingValuePicklist}
+        controlling-value-checkbox={controllingValueCheckbox}
+        allow-none={allowNone}
+        sort-list={sortList}
+        object-api-name={objectApiName}
+        display-field-name={displayFieldName}
+        subtitle-field-name={subtitleFieldName}
+        value-field-name={valueFieldName}
+        additional-fields={additionalFields}
+        where-clause={whereClause}
+        filter-field-name={filterFieldName}
+        filter-field-value={filterFieldValue}
+        onoptionsresolved={handleOptionsResolved}
+    ></c-core-utility-flow-choice-engine>
+
+    <c-core-molecule-question-field
+        question-number={questionNumber}
+        field-label={label}
+        error-message={externalErrorOnly}
+        required={required}
+        answered={isAnswered}
+        grouped
+    >
+        <template lwc:if={multiSelectActive}>
+            <lightning-checkbox-group
+                label={label}
+                options={resolvedOptions}
+                value={checkboxValue}
+                required={required}
+                disabled={disabled}
+                message-when-value-missing={messageWhenValueMissing}
+                variant="label-hidden"
+                onchange={handleCheckboxChange}
+            ></lightning-checkbox-group>
+        </template>
+        <template lwc:else>
+            <lightning-radio-group
+                label={label}
+                value={radioValue}
+                options={resolvedOptions}
+                required={required}
+                disabled={disabled}
+                type="radio"
+                message-when-value-missing={messageWhenValueMissing}
+                variant="label-hidden"
+                onchange={handleRadioChange}
+            ></lightning-radio-group>
+        </template>
+    </c-core-molecule-question-field>
+</template>

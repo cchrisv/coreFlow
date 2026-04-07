@@ -1,0 +1,27 @@
+<template>
+    <c-core-internal-input-base
+            type="url"
+            value={value}
+            label={label}
+            question-number={questionNumber}
+            required={required}
+            disabled={disabled}
+            readonly={readonly}
+            placeholder={placeholder}
+            field-level-help={fieldLevelHelp}
+            autocomplete={autocompleteForDom}
+            error-message={externalErrorOnly}
+            max-length={maxLength}
+            min-length={minLength}
+            pattern={pattern}
+            message-when-value-missing={messageWhenValueMissing}
+            message-when-too-short={messageWhenTooShort}
+            message-when-too-long={messageWhenTooLong}
+            message-when-pattern-mismatch={messageWhenPatternMismatch}
+            message-when-type-mismatch={messageWhenTypeMismatch}
+            message-when-bad-input={messageWhenBadInput}
+            answered={isAnswered}
+            onvaluechange={handleValueChange}
+        >
+    </c-core-internal-input-base>
+</template>

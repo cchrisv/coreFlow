@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<LightningComponentBundle xmlns="http://soap.sforce.com/2006/04/metadata">
+    <apiVersion>66.0</apiVersion>
+    <isExposed>true</isExposed>
+    <masterLabel>Core | Toggle</masterLabel>
+    <description>On/off toggle; outputs a Boolean to Flow.</description>
+    <targets>
+        <target>lightning__FlowScreen</target>
+    </targets>
+    <targetConfigs>
+        <targetConfig targets="lightning__FlowScreen" configurationEditor="c-core-flow-property-editor">
+            <!-- ─── Value ─────────────────────────────────────── -->
+            <property name="checked" type="Boolean" label="Checked" description="The current toggle state. Flow can set an initial value and reads back user changes." default="false" />
+
+            <!-- ─── Label & Display ───────────────────────────── -->
+            <property name="label" type="String" label="Label" role="inputOnly" description="Visible label text displayed above the toggle." />
+            <property name="questionNumber" type="String" label="Question Number" role="inputOnly" description="Badge number or letter shown in the question indicator." default="1" />
+
+            <!-- ─── Behavior ──────────────────────────────────── -->
+            <property name="disabled" type="Boolean" label="Disabled" role="inputOnly" description="When true, the toggle is visible but cannot be changed." default="false" />
+            <property name="messageToggleActive" type="String" label="Active Label" role="inputOnly" description="Text displayed when the toggle is in the on position." default="Active" />
+            <property name="messageToggleInactive" type="String" label="Inactive Label" role="inputOnly" description="Text displayed when the toggle is in the off position." default="Inactive" />
+        </targetConfig>
+    </targetConfigs>
+</LightningComponentBundle>

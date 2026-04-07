@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<LightningComponentBundle xmlns="http://soap.sforce.com/2006/04/metadata">
+    <apiVersion>66.0</apiVersion>
+    <isExposed>true</isExposed>
+    <masterLabel>Core | Number Input</masterLabel>
+    <description>Collects a numeric value; outputs a Number to Flow.</description>
+    <targets>
+        <target>lightning__FlowScreen</target>
+    </targets>
+    <targetConfigs>
+        <targetConfig targets="lightning__FlowScreen" configurationEditor="c-core-flow-property-editor">
+            <!-- ─── Value ─────────────────────────────────────── -->
+            <property name="value" type="Integer" label="Value" description="The current numeric value. Flow can set an initial value and reads back user changes." />
+
+            <!-- ─── Label & Display ───────────────────────────── -->
+            <property name="label" type="String" label="Label" role="inputOnly" description="Visible label text displayed above the field." />
+            <property name="questionNumber" type="String" label="Question Number" role="inputOnly" description="Badge number or letter shown in the question indicator." default="1" />
+            <property name="placeholder" type="String" label="Placeholder" role="inputOnly" description="Hint text shown inside the empty field." />
+            <property name="fieldLevelHelp" type="String" label="Help Text" role="inputOnly" description="Tooltip help text displayed next to the label." />
+
+            <!-- ─── Behavior ──────────────────────────────────── -->
+            <property name="required" type="Boolean" label="Required" role="inputOnly" description="When true, the field must be completed before the flow can advance." default="false" />
+            <property name="disabled" type="Boolean" label="Disabled" role="inputOnly" description="When true, the field is visible but cannot be edited." default="false" />
+            <property name="readonly" type="Boolean" label="Read Only" role="inputOnly" description="When true, the field displays its value but prevents editing." default="false" />
+
+            <!-- ─── Format & Constraints ──────────────────────── -->
+            <property name="formatter" type="String" label="Formatter" role="inputOnly" description="Number display format." datasource="currency,percent,percent-fixed" />
+            <property name="min" type="Integer" label="Minimum" role="inputOnly" description="Lower bound for the accepted value." />
+            <property name="max" type="Integer" label="Maximum" role="inputOnly" description="Upper bound for the accepted value." />
+            <property name="step" type="Integer" label="Step" role="inputOnly" description="Increment/decrement step size for the input spinner." />
+
+            <!-- ─── Validation Messages ───────────────────────── -->
+            <property name="messageWhenValueMissing" type="String" label="Required Error" role="inputOnly" description="Error message shown when a required field is left empty." default="Complete this field." />
+            <property name="messageWhenRangeOverflow" type="String" label="Range Overflow Error" role="inputOnly" description="Error message shown when the value exceeds the maximum." />
+            <property name="messageWhenRangeUnderflow" type="String" label="Range Underflow Error" role="inputOnly" description="Error message shown when the value is below the minimum." />
+            <property name="messageWhenStepMismatch" type="String" label="Step Error" role="inputOnly" description="Error message shown when the value does not align with the step." />
+            <property name="messageWhenBadInput" type="String" label="Bad Input Error" role="inputOnly" description="Error message shown when the input cannot be parsed as a number." />
+        </targetConfig>
+    </targetConfigs>
+</LightningComponentBundle>

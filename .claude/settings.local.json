@@ -1,0 +1,16 @@
+{
+  "permissions": {
+    "allow": [
+      "mcp__Shadcn_UI__list_blocks",
+      "mcp__Shadcn_UI__list_components",
+      "mcp__Shadcn_UI__get_component",
+      "mcp__Shadcn_UI__get_component_demo",
+      "mcp__Shadcn_UI__get_block",
+      "WebFetch(domain:raw.githubusercontent.com)",
+      "WebSearch",
+      "WebFetch(domain:github.com)",
+      "WebFetch(domain:www.npmjs.com)",
+      "WebFetch(domain:www.lightningdesignsystem.com)"
+    ]
+  }
+}

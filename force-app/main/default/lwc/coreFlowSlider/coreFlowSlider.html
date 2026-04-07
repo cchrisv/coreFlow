@@ -1,0 +1,22 @@
+<template>
+    <template lwc:if={showField}>
+        <c-core-molecule-question-field
+            question-number={questionNumber}
+            field-label={label}
+            error-message={externalErrorOnly}
+            visible={showField}
+        >
+            <lightning-slider
+                label={label}
+                value={value}
+                min={min}
+                max={max}
+                step={step}
+                disabled={disabled}
+                variant="label-hidden"
+                onchange={handleChange}
+            >
+            </lightning-slider>
+        </c-core-molecule-question-field>
+    </template>
+</template>

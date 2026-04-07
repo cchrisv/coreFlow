@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<LightningComponentBundle xmlns="http://soap.sforce.com/2006/04/metadata">
+    <apiVersion>66.0</apiVersion>
+    <isExposed>true</isExposed>
+    <masterLabel>Core | Radio Group</masterLabel>
+    <description>Exclusive choice from collections or a picklist field; outputs a String to Flow.</description>
+    <targets>
+        <target>lightning__FlowScreen</target>
+    </targets>
+    <targetConfigs>
+        <targetConfig targets="lightning__FlowScreen" configurationEditor="c-core-flow-property-editor">
+            <!-- ─── Value ─────────────────────────────────────── -->
+            <property name="value" type="String[]" label="Value" description="Selected values (one entry for single-select radio; multiple when Multi-Select is on)." />
+
+            <!-- ─── Label & Display ───────────────────────────── -->
+            <property name="label" type="String" label="Label" role="inputOnly" description="Visible label text displayed above the option group." />
+            <property name="questionNumber" type="String" label="Question Number" role="inputOnly" description="Badge number or letter shown in the question indicator." default="1" />
+
+            <!-- ─── Behavior ──────────────────────────────────── -->
+            <property name="required" type="Boolean" label="Required" role="inputOnly" description="When true, a selection must be made before the flow can advance." default="false" />
+            <property name="isMultiSelect" type="Boolean" label="Multi-Select" role="inputOnly" description="When true, uses a checkbox group instead of radio buttons." default="false" />
+            <property name="disabled" type="Boolean" label="Disabled" role="inputOnly" description="When true, the options are visible but cannot be changed." default="false" />
+
+            <!-- ─── Data & Format ─────────────────────────────── -->
+            <property name="inputMode" type="String" label="Input Mode" role="inputOnly" description="How options are supplied." default="Single String Collection" />
+            <property name="choiceValues" type="String[]" label="Choice Values" role="inputOnly" description="String collection of values (and labels for single-collection mode)." />
+            <property name="choiceLabels" type="String[]" label="Choice Labels" role="inputOnly" description="String collection of labels (dual-collection mode)." />
+            <property name="objectName" type="String" label="Object API Name (Picklist)" role="inputOnly" description="Object for Picklist Field mode." />
+            <property name="fieldName" type="String" label="Field API Name (Picklist)" role="inputOnly" description="Picklist field API name." />
+            <property name="recordTypeId" type="String" label="Record Type Id" role="inputOnly" description="Record type for picklist filtering; defaults to master if blank." />
+            <property name="isDependentPicklist" type="Boolean" label="Dependent Picklist" role="inputOnly" description="When true, values are filtered by the controlling value." default="false" />
+            <property name="controllingValuePicklist" type="String" label="Controlling Value (Picklist)" role="inputOnly" description="Controlling picklist value for dependent picklists." />
+            <property name="controllingValueCheckbox" type="Boolean" label="Controlling Value (Checkbox)" role="inputOnly" description="Controlling checkbox for dependent picklists." />
+            <property name="allowNone" type="Boolean" label="Allow None" role="inputOnly" description="Prepend a None choice (Picklist Field mode)." default="false" />
+            <property name="sortList" type="Boolean" label="Sort By Label" role="inputOnly" description="Sort options alphabetically by label (Picklist Field mode)." default="false" />
+            <property name="type" type="String" label="Display Type" role="inputOnly" description="Visual style of the options." datasource="radio,button" default="radio" />
+
+            <property name="objectApiName" type="String" label="Dataset Object (SOQL/SOSL)" role="inputOnly" description="Object for SOQL / SOSL input modes." />
+            <property name="displayFieldName" type="String" label="Dataset Display Field" role="inputOnly" description="Primary label column for dataset modes." />
+            <property name="subtitleFieldName" type="String" label="Dataset Subtitle Field" role="inputOnly" description="Optional second column for dataset modes." />
+            <property name="valueFieldName" type="String" label="Dataset Value Field" role="inputOnly" description="Stored value column (often Id)." />
+            <property name="additionalFields" type="String" label="Dataset Additional Fields" role="inputOnly" description="Comma-separated fields included in the SOQL SELECT." />
+            <property name="whereClause" type="String" label="Dataset WHERE" role="inputOnly" description="Extra WHERE fragment (no WHERE keyword) for dataset modes." />
+            <property name="filterFieldName" type="String" label="Dataset Filter Field" role="inputOnly" description="Optional filter field API name." />
+            <property name="filterFieldValue" type="String" label="Dataset Filter Value" role="inputOnly" description="Filter field value." />
+
+            <!-- ─── Validation Messages ───────────────────────── -->
+            <property name="messageWhenValueMissing" type="String" label="Required Error" role="inputOnly" description="Error message shown when a required selection is missing." default="Please select an option." />
+        </targetConfig>
+    </targetConfigs>
+</LightningComponentBundle>

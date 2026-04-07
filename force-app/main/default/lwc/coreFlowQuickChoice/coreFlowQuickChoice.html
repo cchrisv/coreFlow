@@ -1,0 +1,162 @@
+<template>
+    <template lwc:if={showEngine}>
+        <c-core-utility-flow-choice-engine
+                input-mode={inputMode}
+                choice-values={choiceValues}
+                choice-labels={choiceLabels}
+                object-name={objectName}
+                field-name={fieldName}
+                record-type-id={recordTypeId}
+                is-dependent-picklist={isDependentPicklist}
+                controlling-value-picklist={controllingValuePicklist}
+                controlling-value-checkbox={controllingValueCheckbox}
+                allow-none={allowNone}
+                sort-list={sortList}
+                object-api-name={objectApiName}
+                display-field-name={displayFieldName}
+                subtitle-field-name={subtitleFieldName}
+                value-field-name={valueFieldName}
+                additional-fields={additionalFields}
+                where-clause={whereClause}
+                filter-field-name={filterFieldName}
+                filter-field-value={filterFieldValue}
+                onoptionsresolved={handleOptionsResolved}
+            ></c-core-utility-flow-choice-engine>
+        </template>
+
+        <c-core-molecule-question-field
+            question-number={questionNumber}
+            field-label={masterLabel}
+            field-level-help={fieldLevelHelp}
+            error-message={externalErrorOnly}
+            required={required}
+            answered={isAnswered}
+            grouped={showVisual}
+        >
+            <div class={bodyClass} style={inputStyle}>
+                <template lwc:if={showPicklist}>
+                    <template lwc:if={multiSelectActive}>
+                        <lightning-dual-listbox
+                            label={masterLabel}
+                            source-label="Available"
+                            selected-label="Selected"
+                            options={resolvedListOptions}
+                            value={dualListboxValue}
+                            required={required}
+                            disabled={disabled}
+                            message-when-value-missing={messageWhenValueMissing}
+                            min={dualListMin}
+                            variant="label-hidden"
+                            onchange={handleDualListChange}
+                        ></lightning-dual-listbox>
+                    </template>
+                    <template lwc:else>
+                        <lightning-combobox
+                            label={masterLabel}
+                            value={comboboxValue}
+                            options={resolvedListOptions}
+                            required={required}
+                            disabled={disabled}
+                            placeholder="Select an option..."
+                            message-when-value-missing={messageWhenValueMissing}
+                            variant="label-hidden"
+                            onchange={handleComboboxChange}
+                        ></lightning-combobox>
+                    </template>
+                </template>
+
+                <template lwc:if={showVisual}>
+                    <div class={gridClass}>
+                        <template for:each={visualRows} for:item="item">
+                            <div key={item.domId} class={columnClass}>
+                                <div class="slds-visual-picker__tile qc-tile">
+                                    <template lwc:if={multiSelectActive}>
+                                        <input
+                                            type="checkbox"
+                                            class="qc-visual-input slds-assistive-text"
+                                            id={item.domId}
+                                            value={item.value}
+                                            name="coreFlowQuickChoiceVisual"
+                                            disabled={disabled}
+                                            onchange={handleVisualChange}
+                                        />
+                                    </template>
+                                    <template lwc:else>
+                                        <input
+                                            type="radio"
+                                            class="qc-visual-input slds-assistive-text"
+                                            id={item.domId}
+                                            value={item.value}
+                                            name="coreFlowQuickChoiceVisual"
+                                            disabled={disabled}
+                                            onchange={handleVisualChange}
+                                        />
+                                    </template>
+                                    <label for={item.domId} class="qc-visual-label">
+                                        <span class="slds-visual-picker__body">
+                                            <template lwc:if={item.showIcon}>
+                                                <span
+                                                    class="slds-visual-picker__figure slds-visual-picker__icon slds-align_absolute-center"
+                                                >
+                                                    <template lwc:if={item.isLightningIcon}>
+                                                        <lightning-icon
+                                                            icon-name={item.icon}
+                                                            size={iconSize}
+                                                            alternative-text={item.name}
+                                                        ></lightning-icon>
+                                                    </template>
+                                                    <template lwc:else>
+                                                        <img src={item.icon} alt={item.name} class="qc-card-img" />
+                                                    </template>
+                                                </span>
+                                            </template>
+                                            <span class="slds-visual-picker__text slds-border_top">
+                                                <span class="slds-text-heading_small">{item.name}</span>
+                                                <template lwc:if={useRichText}>
+                                                    <lightning-formatted-rich-text
+                                                        value={item.description}
+                                                        class="slds-m-top_xx-small"
+                                                    ></lightning-formatted-rich-text>
+                                                </template>
+                                                <template lwc:else>
+                                                    <span class="slds-text-body_small slds-m-top_xx-small slds-show">{item.description}</span>
+                                                </template>
+                                            </span>
+                                        </span>
+                                    </label>
+                                </div>
+                            </div>
+                        </template>
+                    </div>
+                </template>
+
+                <template lwc:if={showRadio}>
+                    <template lwc:if={multiSelectActive}>
+                        <lightning-checkbox-group
+                            label={masterLabel}
+                            options={resolvedListOptions}
+                            value={checkboxGroupValue}
+                            required={required}
+                            disabled={disabled}
+                            message-when-value-missing={messageWhenValueMissing}
+                            variant="label-hidden"
+                            onchange={handleCheckboxGroupChange}
+                        ></lightning-checkbox-group>
+                    </template>
+                    <template lwc:else>
+                        <lightning-radio-group
+                            label={masterLabel}
+                            value={radioGroupValue}
+                            options={resolvedListOptions}
+                            required={required}
+                            disabled={disabled}
+                            type="radio"
+                            message-when-value-missing={messageWhenValueMissing}
+                            variant="label-hidden"
+                            onchange={handleRadioChange}
+                        ></lightning-radio-group>
+                    </template>
+                </template>
+            </div>
+        </c-core-molecule-question-field>
+</template>

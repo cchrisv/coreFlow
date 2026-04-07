@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<LightningComponentBundle xmlns="http://soap.sforce.com/2006/04/metadata">
+    <apiVersion>66.0</apiVersion>
+    <isExposed>true</isExposed>
+    <masterLabel>Core | Time Input</masterLabel>
+    <description>Collects a time; outputs an ISO 8601 time string to Flow.</description>
+    <targets>
+        <target>lightning__FlowScreen</target>
+    </targets>
+    <targetConfigs>
+        <targetConfig targets="lightning__FlowScreen" configurationEditor="c-core-flow-property-editor">
+            <!-- ─── Value ─────────────────────────────────────── -->
+            <property name="value" type="String" label="Value" description="The current time value as an ISO 8601 string (e.g. 14:30:00.000Z). Flow can set an initial value and reads back user changes." />
+
+            <!-- ─── Label & Display ───────────────────────────── -->
+            <property name="label" type="String" label="Label" role="inputOnly" description="Visible label text displayed above the field." />
+            <property name="questionNumber" type="String" label="Question Number" role="inputOnly" description="Badge number or letter shown in the question indicator." default="1" />
+            <property name="fieldLevelHelp" type="String" label="Help Text" role="inputOnly" description="Tooltip help text displayed next to the label." />
+
+            <!-- ─── Behavior ──────────────────────────────────── -->
+            <property name="required" type="Boolean" label="Required" role="inputOnly" description="When true, the field must be completed before the flow can advance." default="false" />
+            <property name="disabled" type="Boolean" label="Disabled" role="inputOnly" description="When true, the field is visible but cannot be edited." default="false" />
+            <property name="readonly" type="Boolean" label="Read Only" role="inputOnly" description="When true, the field displays its value but prevents editing." default="false" />
+
+            <!-- ─── Format & Constraints ──────────────────────── -->
+            <property name="timeStyle" type="String" label="Time Style" role="inputOnly" description="Time display format." datasource="short,medium" default="short" />
+            <property name="timeStepMinutes" type="Integer" label="Time Step (minutes)" role="inputOnly" description="Interval in minutes between selectable time values (e.g. 15, 30, 60)." />
+            <property name="min" type="String" label="Min Time" role="inputOnly" description="Earliest selectable time (ISO 8601 format)." />
+            <property name="max" type="String" label="Max Time" role="inputOnly" description="Latest selectable time (ISO 8601 format)." />
+
+            <!-- ─── Validation Messages ───────────────────────── -->
+            <property name="messageWhenValueMissing" type="String" label="Required Error" role="inputOnly" description="Error message shown when a required field is left empty." />
+            <property name="messageWhenRangeOverflow" type="String" label="Max Time Error" role="inputOnly" description="Error message shown when the time is after the maximum." />
+            <property name="messageWhenRangeUnderflow" type="String" label="Min Time Error" role="inputOnly" description="Error message shown when the time is before the minimum." />
+            <property name="messageWhenBadInput" type="String" label="Bad Input Error" role="inputOnly" description="Error message shown when the input cannot be parsed." />
+        </targetConfig>
+    </targetConfigs>
+</LightningComponentBundle>

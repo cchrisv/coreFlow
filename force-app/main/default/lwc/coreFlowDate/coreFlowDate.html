@@ -1,0 +1,23 @@
+<template>
+    <c-core-internal-input-base
+            type="date"
+            value={value}
+            label={label}
+            question-number={questionNumber}
+            required={required}
+            disabled={disabled}
+            readonly={readonly}
+            field-level-help={fieldLevelHelp}
+            min={min}
+            max={max}
+            date-style={dateStyle}
+            error-message={externalErrorOnly}
+            message-when-value-missing={messageWhenValueMissing}
+            message-when-range-overflow={messageWhenRangeOverflow}
+            message-when-range-underflow={messageWhenRangeUnderflow}
+            message-when-bad-input={messageWhenBadInput}
+            answered={isAnswered}
+            onvaluechange={handleValueChange}
+        >
+    </c-core-internal-input-base>
+</template>

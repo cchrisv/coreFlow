@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<LightningComponentBundle xmlns="http://soap.sforce.com/2006/04/metadata">
+    <apiVersion>66.0</apiVersion>
+    <isExposed>true</isExposed>
+    <masterLabel>Core | Lookup</masterLabel>
+    <description>Searchable lookup: collections, picklist, visual text (engine + client filter), or SOQL/SOSL dataset (Apex search). Output is the stored value (e.g. Id for datasets).</description>
+    <targets>
+        <target>lightning__FlowScreen</target>
+    </targets>
+    <targetConfigs>
+        <targetConfig targets="lightning__FlowScreen" configurationEditor="c-core-flow-property-editor">
+            <!-- ─── Value ─────────────────────────────────────── -->
+            <property name="value" type="String" label="Selected Value" description="Stored value for the selection (record Id or value field for SOQL/SOSL; choice value for collection/picklist modes). Comma-separated when multi-select." />
+
+            <!-- ─── Label & Display ───────────────────────────── -->
+            <property name="label" type="String" label="Label" role="inputOnly" description="Visible label text displayed above the lookup." />
+            <property name="questionNumber" type="String" label="Question Number" role="inputOnly" description="Badge number or letter shown in the question indicator." default="+" />
+            <property name="placeholder" type="String" label="Placeholder" role="inputOnly" description="Hint text shown inside the empty search box." />
+            <property name="iconName" type="String" label="Icon" role="inputOnly" description="SLDS icon name shown in search results (e.g. standard:account, utility:new)." default="utility:new" />
+
+            <!-- ─── Behavior ──────────────────────────────────── -->
+            <property name="required" type="Boolean" label="Required" role="inputOnly" description="When true, a selection must be made before the flow can advance." default="false" />
+            <property name="isMultiEntry" type="Boolean" label="Multi-Select" role="inputOnly" description="When true, the user can select multiple records. Output is comma-separated Ids." default="false" />
+            <property name="defaultValue" type="String" label="Default Value" role="inputOnly" description="Pre-selected record Id loaded when the component initializes." />
+
+            <!-- ─── Data Source ────────────────────────────────── -->
+            <property name="inputMode" type="String" label="Input Mode" role="inputOnly" description="How options are built: collections, picklist field, visual text (search filters resolved options), or SOQL/SOSL (server search)." default="SOQL Lookup" />
+            <property name="choiceValues" type="String[]" label="Choice Values" role="inputOnly" description="String collection of values (and labels for single-collection mode)." />
+            <property name="choiceLabels" type="String[]" label="Choice Labels" role="inputOnly" description="String collection of labels (dual / visual text modes)." />
+            <property name="objectName" type="String" label="Object API Name (Picklist)" role="inputOnly" description="Object for Picklist Field mode." />
+            <property name="fieldName" type="String" label="Field API Name (Picklist)" role="inputOnly" description="Picklist field API name." />
+            <property name="recordTypeId" type="String" label="Record Type Id" role="inputOnly" description="Record type for picklist describe; defaults to master if blank." />
+            <property name="isDependentPicklist" type="Boolean" label="Dependent Picklist" role="inputOnly" description="When true, values are filtered by the controlling value." default="false" />
+            <property name="controllingValuePicklist" type="String" label="Controlling Value (Picklist)" role="inputOnly" description="Controlling picklist value for dependent picklists." />
+            <property name="controllingValueCheckbox" type="Boolean" label="Controlling Value (Checkbox)" role="inputOnly" description="Controlling checkbox for dependent picklists." />
+            <property name="allowNone" type="Boolean" label="Allow None" role="inputOnly" description="Prepend a None choice (Picklist Field mode)." default="false" />
+            <property name="sortList" type="Boolean" label="Sort By Label" role="inputOnly" description="Sort options alphabetically by label (Picklist Field mode)." default="false" />
+            <property name="objectApiName" type="String" label="Dataset Object (SOQL/SOSL)" role="inputOnly" description="Object for SOQL / SOSL modes (e.g. Account)." default="Opportunity" />
+            <property name="displayFieldName" type="String" label="Dataset Display Field" role="inputOnly" description="Primary label column for SOQL / SOSL modes." default="Name" />
+            <property name="subtitleFieldName" type="String" label="Dataset Subtitle Field" role="inputOnly" description="Optional second column for dataset modes." />
+            <property name="additionalFields" type="String" label="Dataset Additional Fields" role="inputOnly" description="Comma-separated fields included in the SOQL SELECT." />
+            <property name="valueFieldName" type="String" label="Dataset Value Field" role="inputOnly" description="Stored value column for dataset modes (often Id)." default="Id" />
+
+            <!-- ─── Filtering ─────────────────────────────────── -->
+            <property name="cascadeRole" type="String" label="Cascade Role" role="inputOnly" description="Identifier used for cascading filter coordination between multiple lookups." />
+            <property name="filterFieldName" type="String" label="Filter Field" role="inputOnly" description="API name of the field used for server-side filtering." />
+            <property name="filterFieldValue" type="String" label="Filter Value" role="inputOnly" description="Value that filterFieldName must match for results to be included." />
+            <property name="whereClause" type="String" label="Where Clause" role="inputOnly" description="Additional SOQL WHERE clause appended to the search query (do not include WHERE keyword)." />
+
+            <!-- ─── Order & Limit ─────────────────────────────── -->
+            <property name="orderByField" type="String" label="Order By Field" role="inputOnly" description="Field to sort results by. Defaults to LastModifiedDate." />
+            <property name="orderByDirection" type="String" label="Order Direction" role="inputOnly" description="Sort direction: ASC or DESC. Defaults to DESC." default="DESC" />
+            <property name="queryLimit" type="String" label="Result Limit" role="inputOnly" description="Maximum results returned (1-2000). Empty = no limit." />
+
+            <!-- ─── Advanced ──────────────────────────────────── -->
+            <property name="scrollAfterNItems" type="Integer" label="Scroll After N Items" role="inputOnly" description="Number of visible results before the dropdown becomes scrollable." />
+
+            <!-- ─── Validation Messages ───────────────────────── -->
+            <property name="messageWhenValueMissing" type="String" label="Required Error" role="inputOnly" description="Error message shown when a required selection is missing." default="A selection is required." />
+        </targetConfig>
+    </targetConfigs>
+</LightningComponentBundle>

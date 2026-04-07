@@ -1,0 +1,61 @@
+<template>
+    <template lwc:if={useEngine}>
+        <c-core-utility-flow-choice-engine
+            input-mode={inputMode}
+            choice-values={choiceValues}
+            choice-labels={choiceLabels}
+            object-name={objectName}
+            field-name={fieldName}
+            record-type-id={recordTypeId}
+            is-dependent-picklist={isDependentPicklist}
+            controlling-value-picklist={controllingValuePicklist}
+            controlling-value-checkbox={controllingValueCheckbox}
+            allow-none={allowNone}
+            sort-list={sortList}
+            onoptionsresolved={handleOptionsResolved}
+        ></c-core-utility-flow-choice-engine>
+    </template>
+    <template lwc:if={lookupConfigurationAlert}>
+        <div
+            class="slds-notify slds-notify_alert slds-theme_alert-texture slds-theme_error slds-m-bottom_x-small"
+            role="alert"
+        >
+            <span class="slds-assistive-text">Error</span>
+            <lightning-formatted-text value={lookupConfigurationAlert}></lightning-formatted-text>
+        </div>
+    </template>
+    <template lwc:if={lookupDatasetWarning}>
+        <div
+            class="slds-notify slds-notify_alert slds-theme_alert-texture slds-theme_warning slds-m-bottom_x-small"
+            role="alert"
+        >
+            <span class="slds-assistive-text">Warning</span>
+            <lightning-formatted-text value={lookupDatasetWarning}></lightning-formatted-text>
+        </div>
+    </template>
+    <template lwc:if={lookupSearchHint}>
+        <p class="slds-text-body_small slds-text-color_weak slds-m-bottom_x-small">{lookupSearchHint}</p>
+    </template>
+    <c-core-molecule-question-field
+        question-number={questionNumber}
+        field-label={label}
+        error-message={activeErrorMessage}
+        required={required}
+        answered={isAnswered}
+    >
+        <c-core-organism-custom-lookup
+            label={label}
+            placeholder={placeholder}
+            variant="label-hidden"
+            required={required}
+            is-multi-entry={isMultiEntry}
+            selection={initialSelection}
+            message-when-value-missing={messageWhenValueMissing}
+            min-search-term-length="0"
+            scroll-after-n-items={scrollAfterNItems}
+            onsearch={handleSearch}
+            onselectionchange={handleSelectionChange}
+        >
+        </c-core-organism-custom-lookup>
+    </c-core-molecule-question-field>
+</template>

@@ -1,0 +1,13 @@
+<!--
+  @description       : 
+  @author            : PhoneInput component to use in eApp Portal.SFDoc
+  @group             : 
+  @last modified on  : 06-27-2022
+  @last modified by  : ChangeMeIn@UserSettingsUnder.SFDoc
+-->
+<template>
+    <div class="slds-form-element__control" data-id="errorcss">  
+       <input  type="tel" name="country" aria-label="Phone" aria-required="true" class="slds-input"  data-id="country" placeholder="" value={defaultphone} onblur={validatephonenumber} oninput={onlyNumberKey}></input>
+    </div>
+    <span data-id="displayErrirId" class="slds-form-element__help"></span>
+</template>

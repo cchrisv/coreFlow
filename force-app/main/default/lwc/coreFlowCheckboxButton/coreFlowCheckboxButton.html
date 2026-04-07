@@ -1,0 +1,28 @@
+<template>
+    <template lwc:if={showField}>
+        <c-core-molecule-question-field
+            question-number={questionNumber}
+            field-label={fieldLabel}
+            error-message={externalErrorOnly}
+            visible={showField}
+        >
+            <div class="slds-box slds-theme_default">
+                <div class="slds-media slds-media_center">
+                    <div class="slds-media__figure">
+                        <lightning-input
+                            type="checkbox-button"
+                            label={description}
+                            checked={checked}
+                            variant="label-hidden"
+                            onchange={handleChange}
+                        >
+                        </lightning-input>
+                    </div>
+                    <div class="slds-media__body">
+                        <div class="slds-text-body_small slds-text-align_left">{description}</div>
+                    </div>
+                </div>
+            </div>
+        </c-core-molecule-question-field>
+    </template>
+</template>

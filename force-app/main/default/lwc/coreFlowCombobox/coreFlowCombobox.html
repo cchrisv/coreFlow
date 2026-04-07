@@ -1,0 +1,62 @@
+<template>
+    <c-core-utility-flow-choice-engine
+        input-mode={inputMode}
+        choice-values={choiceValues}
+        choice-labels={choiceLabels}
+        object-name={objectName}
+        field-name={fieldName}
+        record-type-id={recordTypeId}
+        is-dependent-picklist={isDependentPicklist}
+        controlling-value-picklist={controllingValuePicklist}
+        controlling-value-checkbox={controllingValueCheckbox}
+        allow-none={allowNone}
+        sort-list={sortList}
+        object-api-name={objectApiName}
+        display-field-name={displayFieldName}
+        subtitle-field-name={subtitleFieldName}
+        value-field-name={valueFieldName}
+        additional-fields={additionalFields}
+        where-clause={whereClause}
+        filter-field-name={filterFieldName}
+        filter-field-value={filterFieldValue}
+        onoptionsresolved={handleOptionsResolved}
+    ></c-core-utility-flow-choice-engine>
+
+    <c-core-molecule-question-field
+        question-number={questionNumber}
+        field-label={label}
+        error-message={externalErrorOnly}
+        required={required}
+        answered={isAnswered}
+    >
+        <template lwc:if={multiSelectActive}>
+            <lightning-dual-listbox
+                label={label}
+                source-label="Available"
+                selected-label="Selected"
+                options={resolvedOptions}
+                value={dualListboxValue}
+                required={required}
+                disabled={disabled}
+                message-when-value-missing={messageWhenValueMissing}
+                min={dualListMin}
+                variant="label-hidden"
+                onchange={handleDualChange}
+            ></lightning-dual-listbox>
+        </template>
+        <template lwc:else>
+            <lightning-combobox
+                label={label}
+                value={comboboxValue}
+                options={resolvedOptions}
+                required={required}
+                disabled={disabled}
+                placeholder={placeholder}
+                message-when-value-missing={messageWhenValueMissing}
+                variant="label-hidden"
+                onchange={handleComboboxChange}
+            >
+            </lightning-combobox>
+        </template>
+    </c-core-molecule-question-field>
+</template>
